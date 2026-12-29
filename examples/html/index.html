@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VidSrc Embed — Plain HTML Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    .player { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .row { display: flex; gap: .5rem; margin: 1rem 0; flex-wrap: wrap; }
+    button { padding: .5rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>VidSrc Embed — Plain HTML</h1>
+  <p>One iframe, one id. No key, no sign-up. Change the title with the buttons.</p>
+  <div class="row">
+    <button data-url="https://embed.vidsrc.pk/movies/550">Fight Club (movie)</button>
+    <button data-url="https://embed.vidsrc.pk/tv/1399/1/1">Breaking Bad S1E1 (TV)</button>
+    <button data-url="https://embed.vidsrc.pk/movies/tt0133093">The Matrix (IMDb id)</button>
+  </div>
+  <div class="player">
+    <iframe id="player" src="https://embed.vidsrc.pk/movies/550"
+      allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+      allowfullscreen></iframe>
+  </div>
+  <p><a href="https://vidsrc.pk/docs/">Docs</a> · <a href="https://vidsrc.pk/docs/html/">HTML guide</a></p>
+  <script>
+    document.querySelectorAll('button[data-url]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.getElementById('player').src = b.dataset.url;
+      });
+    });
+  </script>
+</body>
+</html>
